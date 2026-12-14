@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-    { name = "deraaaaaaa", email = "you@example.com" }
+    { name = "deraaaaaaa", email = "dgtrvbuj626@hotmail.com" }
 ]
 keywords = ["opensource", "maintainer", "pull-request", "ci", "security", "cli"]
 classifiers = [
