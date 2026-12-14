@@ -1,0 +1,30 @@
+name: PR Risk Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  prguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install prguard
+        run: pip install -e .
+
+      - name: Analyze PR diff
+        run: |
+          git diff origin/${{ github.base_ref }}...HEAD > pr.diff
+          prguard analyze --diff-file pr.diff --format markdown > pr_report.md
+          cat pr_report.md
